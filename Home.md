@@ -20,3 +20,5 @@ Criei no notebook https://colab.research.google.com/drive/19O1M6D9T5vVxEHKUZfuxF
 * https://www.entrypointai.com/blog/lora-fine-tuning/
 * https://medium.com/@zahmed333/qlora-black-boxed-a-brief-summary-b9cf6386473a
 * https://ngrok.com/docs/how-ngrok-works/
+* https://arxiv.org/abs/2305.14314
+* https://arxiv.org/abs/2106.09685
