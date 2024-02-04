@@ -19,3 +19,4 @@ Criei no notebook https://colab.research.google.com/drive/19O1M6D9T5vVxEHKUZfuxF
 * https://www.gta.ufrj.br/~silverio/Oficina%20Minicurso%20Roteamento%20por%20Segmentos.pdf
 * https://www.entrypointai.com/blog/lora-fine-tuning/
 * https://medium.com/@zahmed333/qlora-black-boxed-a-brief-summary-b9cf6386473a
+* https://ngrok.com/docs/how-ngrok-works/
