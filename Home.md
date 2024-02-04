@@ -8,8 +8,9 @@ Primeiro criei manualmente dois datasets, um com descrições de redes a serem c
 O método QLoRA foi o escolhido para o fine-tuning por usar menos VRAM e por ser um método menos computacionalmente intensivo. O fine-tuning foi feito no notebook https://colab.research.google.com/drive/1wXX4cH_hiQuVvaHGQatoJUDX8dpbIj8X?usp=sharing. O resultado desse notebook pode ser encontrado em https://drive.google.com/file/d/1jQ7nrhkn6YRn5eFuiMzhVr_pKoWYSL6m/view?usp=drive_link.
 ## QLoRA = Quantization + LoRA
 ### Quantization
-
-### Low-Rank Adaptation (LoRA) 
+O modelo pré-treinado é quantizado para 4-bit NormalFloat (NF4), os pesos são desquantizados somente quando são necessários para os cálculos do Foward Pass e da Backpropagation. Os cálculos são feitos em 16-bit float.
+### Low-Rank Adaptation (LoRA)
+É um tipo de Parameter-efficient Fine-tuning (PEFT), foi introduzido por um time de pesquisadores da Microsoft em 2021, é diferente de Full-parameter Fine-tuning onde todos os parâmetros do modelo são treinados. Guarda as alterações dos pesos em vez de atualizá-los diretamente. Decompõe a grande matriz de mudança de pesos em duas matrizes menores que contêm os “parâmetros treináveis”. Todos os outros parâmetros não são modificados durante o treinamento, somente os parâmetros dessas matrizes menores são modificados, diminuindo significativamente a quantidade de cálculos necessários durante o treinamento.  
 
 # Servidor Flask + Uso do modelo fine-tuned
 Criei no notebook https://colab.research.google.com/drive/19O1M6D9T5vVxEHKUZfuxFMp8JIZban7G?usp=sharing um servidor Flask com a ajuda do Ngork, que permite que notebooks do Google Colab sejam acessíveis através de urls geradas aleatoriamente, uso esse servidor para entregar os comandos de criação de redes do Mininet, gerados pelo modelo fine-tuned após requisições do main.py que roda localmente e envia o texto reconhecido da fala do usuário como parâmetro na url. Um vídeo demonstrando o funcionamento do sistema pode ser encontrado em https://drive.google.com/drive/u/1/folders/1KZRudWDnDOL1ny5P3_WpeWCTP-hmfpNT.
